@@ -27,15 +27,20 @@ The board only calls this endpoint with:
 - KCD1 rocker switch, 10x15 mm
 - 8x M3x15m screws
 - 20 AWG wire
+- 10x 1x12mm metal dowels
 
-The enclosure is 3d printed. I'll add the Onshape link once it's tidied up.
+
+## Enclosure
+The enclosure of the display is 3d printed and can be exported for printing from [OnShape](https://cad.onshape.com/documents/7885710a4ac61a76b0b889bf/w/181f37430ff08b797c198d12/e/a03642cf91fd5442cb6dc1c8?renderMode=0&uiState=6b030b05474f868438afe0a6). 
+
+The main enclosure part can be printed in one part if enough space is available on the 3d printer (325mm). Alternatively is can be printed in two parts, which are attached using metal dowels and ca glue or epoxy. The same goes for the USB C trigger module, which is held in place with a tab printed separately.
 
 Power goes straight to the panels and the driver board from the trigger module, through
 the rocker switch, not using the onboard usb c connector.
 
 ## Flashing
 
-PlatformIO. The board definition is in `boards/`, needs to be changed if a different board is used.
+The board is flashed using PlatformIO. The board definition is in `boards/` and needs to be adapted if a different board is used.
 
 ```bash
 pio run -t upload
@@ -53,7 +58,7 @@ If the board doesn't show up as a serial device, hold BOOT while plugging in the
 
 Everything is set up over wifi, there's nothing to hardcode.
 
-On first boot the board opens an access point called **BVG-Display-Setup**. Connect to it,
+On first boot the board opens a wifi access point called **BVG-Display-Setup**. Once connected,
 the config page should open by itself, otherwise go to `192.168.4.1`. Pick your wifi and
 fill in the rest of the config.
 
@@ -68,6 +73,14 @@ fill in the rest of the config.
 After it connects, the board shows its IP address for a couple of seconds. The same config
 page stays reachable at that address, so you can change the stop or brightness later without
 resetting anything. Settings are stored in NVS and survive a reboot.
+
+## Pictures
+
+![img_powered.jpeg](images/img_powered.jpeg)
+![img_front.jpeg](images/img_front.jpeg)
+![img_back.jpeg](images/img_back.jpeg)
+![img_wiring_1.jpeg](images/img_wiring_1.jpeg)
+![img_wiring_2.jpeg](images/img_wiring_2.jpeg)
 
 ## TODO
 
