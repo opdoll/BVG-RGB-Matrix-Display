@@ -6,14 +6,16 @@
 #include <time.h>
 
 #include "api_client.h"
-#include "font_3x5.h"
+
+#define TOMTHUMB_USE_EXTENDED 1
+#include <Fonts/TomThumb.h>
 
 #define PANEL_RES_X 64
 #define PANEL_RES_Y 32
 #define PANEL_CHAIN 2
 
 constexpr char WIFI_CONFIG_AP_NAME[] = "BVG-Display-Setup";
-constexpr char DEFAULT_API_BASE_URL[] = "https://v6.vbb.transport.rest/stops/";
+constexpr char DEFAULT_API_BASE_URL[] = "https://api.public.geeek.me/stops/";
 constexpr char DEFAULT_STOP_ID[] = "900086107";
 constexpr char DEFAULT_LINES[] = "221,125";
 constexpr char DEFAULT_DIRECTIONS[] = "U Kurt-Schumacher-Platz,U Leopoldplatz,U Osloer Str.";
@@ -110,16 +112,13 @@ String fitToWidth(String text, uint16_t maxWidth)
   return text;
 }
 
-String normalizeText(String text) // use replacement chars for now
+String normalizeText(String text)
 {
-  text.replace("ä", "{");
-  text.replace("Ä", "{");
-  text.replace("ö", "|");
-  text.replace("Ö", "|");
-  text.replace("ü", "}");
-  text.replace("Ü", "}");
-  text.replace("ß", "SS");
   text.toUpperCase();
+  text.replace("ä", "\xC4"); text.replace("Ä", "\xC4");
+  text.replace("ö", "\xD6"); text.replace("Ö", "\xD6");
+  text.replace("ü", "\xDC"); text.replace("Ü", "\xDC");
+  text.replace("ß", "SS");
   return text;
 }
 
@@ -207,7 +206,7 @@ void setup()
   display->setBrightness8(getBrightnessValue());
   display->clearScreen();
   display->setTextWrap(false);
-  display->setFont(&Font3x5);
+  display->setFont(&TomThumb);
   display->setTextSize(1);
   display->setTextColor(BVGColor);
 
