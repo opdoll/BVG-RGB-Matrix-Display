@@ -125,7 +125,7 @@ String normalizeText(String text)
 void showInfoMessage(const char *message)
 {
   display->clearScreen();
-  display->setCursor(2, 5);
+  display->setCursor(2, 6);
   display->print(message);
 }
 
@@ -139,17 +139,17 @@ void drawDepartures(const Departure departures[DEPARTURE_COUNT], int departureCo
   const String departureTitle = "ABFAHRT";
   const int16_t departureTitleX = PANEL_RES_X * PANEL_CHAIN - 2 - textWidth(departureTitle);
 
-  display->setCursor(2, 6);
+  display->setCursor(2, 7);
   display->print("LINIE");
 
-  display->setCursor(26, 6);
+  display->setCursor(26, 7);
   display->print("RICHTUNG");
 
-  display->setCursor(departureTitleX, 6);
+  display->setCursor(departureTitleX, 7);
   display->print(departureTitle);
 
   for (int index = 0; index < departureCount; ++index) {
-    const int16_t y = 15 + index * 7;
+    const int16_t y = 16 + index * 7;
     const String mins = String(departures[index].mins);
     const int16_t minsX = PANEL_RES_X * PANEL_CHAIN - 2 - textWidth(mins);
 
