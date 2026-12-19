@@ -10,7 +10,7 @@ The board pulls departures from a [vbb-rest](https://github.com/derhuerst/vbb-re
 that I run myself:
 
 ```
-https://api.public.geeek.me
+https://api.geeek.me
 ```
 
 The board only calls this endpoint with:
@@ -85,7 +85,7 @@ resetting anything. Settings are stored in NVS and survive a reboot.
 ## TODO
 
 - show error codes on display
-- add font to seperate repo
 - enable single panel support
 - show api requests in web ui (for debugging)
 - idea: add flashing for bus if less than 30 seconds away
+- for cancelled bus/train stop using planned time as fall back, edit json filter instead to remove them

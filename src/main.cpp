@@ -15,7 +15,7 @@
 #define PANEL_CHAIN 2
 
 constexpr char WIFI_CONFIG_AP_NAME[] = "BVG-Display-Setup";
-constexpr char DEFAULT_API_BASE_URL[] = "https://api.public.geeek.me/stops/";
+constexpr char DEFAULT_API_BASE_URL[] = "https://api.geeek.me/stops/";
 constexpr char DEFAULT_STOP_ID[] = "900086107";
 constexpr char DEFAULT_LINES[] = "221,125";
 constexpr char DEFAULT_DIRECTIONS[] = "U Kurt-Schumacher-Platz,U Leopoldplatz,U Osloer Str.";
